@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caterer Billing System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+    <!-- Menu Selection Page -->
+    <div id="menu-page" class="page active">
+        <div class="container">
+            <header>
+                <img src="logo.svg" alt="Caterer Logo" class="header-logo">
+                <h1>Saatvik Caterers</h1>
+                <button id="edit-menu-btn" class="icon-btn" title="Edit Menu">
+                    <span class="icon">⚙️</span>
+                </button>
+            </header>
+
+            <div class="menu-grid" id="menu-grid">
+                <!-- Menu items will be dynamically loaded here -->
+            </div>
+
+            <div class="order-summary">
+                <div class="total-section">
+                    <h3>Grand Total: <span id="grand-total">₹0</span></h3>
+                </div>
+                <div class="action-buttons">
+                    <button id="reset-btn" class="secondary-btn">Clear Order</button>
+                    <button id="review-btn" class="primary-btn" disabled>Review Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Review Page -->
+    <div id="review-page" class="page">
+        <div class="container">
+            <header>
+                <h1>Order Review</h1>
+            </header>
+
+            <div class="review-content">
+                <div class="customer-info-section">
+                    <label for="customer-name">Customer Name (Optional):</label>
+                    <input type="text" id="customer-name" placeholder="Enter customer name">
+                </div>
+
+                <table class="order-table" id="order-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Price/Plate</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Order items will be loaded here -->
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <td colspan="3">Grand Total</td>
+                            <td id="review-grand-total">₹0</td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <div class="action-buttons">
+                    <button id="back-to-menu-btn" class="secondary-btn">← Back to Menu</button>
+                    <button id="generate-bill-btn" class="primary-btn">Generate Bill</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bill Page -->
+    <div id="bill-page" class="page">
+        <div class="container">
+            <div class="bill-container" id="bill-container">
+                <!-- Bill will be generated here -->
+            </div>
+
+            <div class="action-buttons no-print">
+                <button id="new-order-btn" class="secondary-btn">New Order</button>
+                <button id="print-btn" class="primary-btn">🖨️ Print Bill</button>
+                <button id="download-pdf-btn" class="primary-btn">📄 Download PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Management Modal -->
+    <div id="menu-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Manage Menu</h2>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="add-item-section">
+                    <h3>Add New Item</h3>
+                    <form id="add-item-form">
+                        <input type="text" id="new-item-name" placeholder="Item Name" required>
+                        <input type="number" id="new-item-price" placeholder="Price per Plate" step="0.01" min="0"
+                            required>
+                        <button type="submit" class="primary-btn">Add Item</button>
+                    </form>
+                </div>
+
+                <div class="menu-list-section">
+                    <h3>Current Menu Items</h3>
+                    <div id="menu-list" class="menu-list">
+                        <!-- Menu items will be listed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="menu-manager.js"></script>
+    <script src="bill-generator.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
